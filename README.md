@@ -6,11 +6,31 @@ The mtime+size fast path is a trade-off: an edit that changes a file's content w
 
 ## Setup
 
-Requires Python 3.9 or newer and a SQLite build with **FTS5** enabled (the standard python.org installers on Windows and macOS include it; some Linux distribution system Pythons do not — if `codefind` reports `no such module: fts5`, use a python.org/conda Python or a distribution package with FTS5). You can check with:
+On Windows, the simplest option is the standalone executable from the [Releases page](https://github.com/cuirenzhe666-sys/local-code-search/releases) — no Python needed (see below). The Python package requires Python 3.9 or newer and a SQLite build with **FTS5** enabled (the standard python.org installers on Windows and macOS include it; some Linux distribution system Pythons do not — if `codefind` reports `no such module: fts5`, use a python.org/conda Python or a distribution package with FTS5). You can check with:
 
 ```powershell
 py -c "import sqlite3; sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE t USING fts5(x)'); print('FTS5 OK')"
 ```
+
+### Windows standalone executable (no Python required)
+
+Download `codefind-<version>-windows-x64.exe` (or the matching `.zip`, which also contains this README and the LICENSE) from the Releases page and run it directly — Python and SQLite FTS5 are bundled:
+
+```powershell
+.\codefind-0.1.0-windows-x64.exe index C:\path\to\project
+.\codefind-0.1.0-windows-x64.exe search "hello world" --json
+```
+
+The executable is unsigned, so Windows SmartScreen may warn on first run. To build it yourself from source (Windows x64):
+
+```powershell
+py -m pip install pyinstaller
+py scripts/build_exe.py
+```
+
+The result is `dist\codefind.exe`. PyInstaller is a build-time tool only; it is not a runtime dependency.
+
+### From a Python package
 
 Install from a release artifact (wheel or sdist in `dist/`):
 

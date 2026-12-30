@@ -30,3 +30,36 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  windows-exe:
+    name: Windows standalone exe
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: x64
+
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+
+      - name: Build exe
+        run: python scripts/build_exe.py --dist-dir dist
+
+      - name: Package zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Copy-Item dist/codefind.exe release/codefind.exe
+          Copy-Item README.md, LICENSE release/
+          Compress-Archive -Path release/* -DestinationPath dist/codefind-windows-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codefind-windows-x64
+          path: |
+            dist/codefind.exe
+            dist/codefind-windows-x64.zip

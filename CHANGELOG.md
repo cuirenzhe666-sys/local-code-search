@@ -36,3 +36,7 @@ Initial release.
   path in `status`, `--version` flag.
 - Packaging: MIT license, wheel/sdist builds with setuptools>=70.1, CI matrix
   (Python 3.9-3.13 on Linux/Windows/macOS) with an FTS5 availability check.
+- Windows standalone executable: one-file `codefind.exe` built with PyInstaller
+  (`scripts/build_exe.py` + `codefind.spec`), no Python required at runtime;
+  release assets `codefind-0.1.0-windows-x64.exe` and `.zip` (exe + README +
+  LICENSE); CI builds and uploads the exe on version tags.
